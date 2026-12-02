@@ -27,11 +27,11 @@ Kodėl negalima įdiegti švaraus XAMPP ir nukopijuoti tik `htdocs\mpc`:
 2. Atidarykite **XAMPP Control Panel** ir spauskite **Stop** prie **Apache** ir **MySQL**.
    > Kol MySQL veikia, duomenų bazės kopijuoti negalima: kopija gali būti sugadinta.
 3. Nukopijuokite visą aplanką `C:\xampp` į USB raktą arba bendrinamą aplanką.
-   Vietoj to galite sukurti vieną archyvo failą. Atidarykite PowerShell ir paleiskite:
-   ```powershell
-   tar -a -cf C:\xampp_kopija.zip -C C:\ xampp
-   ```
-   Tada į USB raktą nukopijuokite `C:\xampp_kopija.zip`.
+   Arba sukurkite **užšifruotą archyvą** ir įkelkite jį į šios saugyklos **Releases** skiltį:
+   - WinRAR lange pasirinkite formatą **RAR**, spauskite **Set password**, pažymėkite **Encrypt file names**.
+     Jei archyvas didesnis nei 2 GB, nustatykite **Split to volumes** `1900 MB`.
+     Laukelyje **Files to exclude** įrašykite `*\sql\mpc.sql` (šį failą atsisiunčia „Perrašom DB“).
+   - Archyvui sugalvokite ilgą slaptažodį ir saugokite jį **ne čia**: užsirašykite popieriuje arba slaptažodžių tvarkyklėje.
 4. Vėl spauskite **Start** prie Apache ir MySQL.
 
 ---
@@ -43,7 +43,14 @@ Kodėl negalima įdiegti švaraus XAMPP ir nukopijuoti tik `htdocs\mpc`:
    Jei prie Apache ar MySQL pažymėta varnelė **Svc**, ją nuimkite.
 3. Seną aplanką `C:\xampp` pervadinkite į `C:\xampp_senas`.
    Netrinkite jo, kol nepatikrinsite, kad nauja versija veikia.
-4. Nukopijuotą aplanką įkelkite į `C:\xampp`. Jei kopijavote archyvą, išskleiskite jį į `C:\`.
+4. Nukopijuotą aplanką įkelkite į `C:\xampp`.
+   **Arba atsisiųskite archyvą iš GitHub:**
+   1. Šioje saugykloje atidarykite **Releases** (dešinėje) ir pasirinkite naujausią „XAMPP kopija“.
+   2. Atsisiųskite `xampp.rar`.
+   3. Išskleiskite jį į `C:\` su WinRAR arba nemokama programa 7-Zip. Programa paprašys slaptažodžio.
+   4. Įsitikinkite, kad atsirado `C:\xampp\xampp-control.exe`, o ne `C:\xampp\xampp\...`.
+
+   > Archyvo slaptažodis čia nesaugomas. Jį žino tik tas, kuris kūrė archyvą.
 5. Įdėkite el. parašo kortelę žmogaus, kuris dirbs šiame kompiuteryje.
 6. Du kartus spustelėkite **`C:\xampp\mpc_diegimas\diegti.bat`**.
    Skriptas patikrina viską ir prie kiekvieno žingsnio parodo **[OK]** arba **[!!]** su paaiškinimu:

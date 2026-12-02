@@ -1,7 +1,9 @@
 # MPC programos diegimas kitame kompiuteryje (XAMPP 8.2)
 
-Čia rasite instrukciją ir diegimo skriptus. **Pačios programos ir duomenų bazės čia nėra.**
-Jose yra klientų duomenys ir slaptažodžiai, todėl jie perkeliami tik USB raktu arba vietiniu tinklu.
+Čia rasite instrukciją ir diegimo skriptus. Programa su duomenų baze įkelta tik kaip **užšifruotas archyvas**
+(skiltis **Releases**). Archyvo slaptažodis čia nesaugomas, jį gausite atskirai.
+
+**Atsisiųsti:** [xampp.rar](https://github.com/darbaslt/mpc-diegimas/releases/download/xampp-2026-12-02/xampp.rar) (apie 410 MB)
 
 ---
 
@@ -12,7 +14,7 @@ Jose yra klientų duomenys ir slaptažodžiai, todėl jie perkeliami tik USB rak
 | Ar reikia diegti XAMPP? | **Ne.** Užtenka nukopijuoti visą aplanką `C:\xampp`. |
 | Kur turi būti aplankas? | **Tik `C:\xampp`.** Kitoje vietoje programa neveiks. |
 | Ar kopijuoti duomenų bazę? | **Taip, bent pirmą kartą.** Be jos neprisijungsite, o „Perrašom DB“ neturės kur įrašyti duomenų. |
-| Kaip perkelti? | USB raktu, išoriniu disku arba bendrinamu aplanku. **Ne per GitHub ar debesį.** |
+| Kaip perkelti? | USB raktu, bendrinamu aplanku arba atsisiųsti užšifruotą `xampp.rar` iš šio puslapio. Neužšifruoto aplanko į debesį nekelkite. |
 | Dydis | Apie 2 GB. Vien duomenų bazė užima apie 560 MB. |
 
 Kodėl negalima įdiegti švaraus XAMPP ir nukopijuoti tik `htdocs\mpc`:

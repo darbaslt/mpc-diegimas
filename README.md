@@ -1,0 +1,97 @@
+# MPC programos diegimas kitame kompiuteryje (XAMPP 8.2)
+
+Čia rasite instrukciją ir diegimo skriptus. **Pačios programos ir duomenų bazės čia nėra.**
+Jose yra klientų duomenys ir slaptažodžiai, todėl jie perkeliami tik USB raktu arba vietiniu tinklu.
+
+---
+
+## Svarbiausia
+
+| Klausimas | Atsakymas |
+|---|---|
+| Ar reikia diegti XAMPP? | **Ne.** Užtenka nukopijuoti visą aplanką `C:\xampp`. |
+| Kur turi būti aplankas? | **Tik `C:\xampp`.** Kitoje vietoje programa neveiks. |
+| Ar kopijuoti duomenų bazę? | **Taip, bent pirmą kartą.** Be jos neprisijungsite, o „Perrašom DB“ neturės kur įrašyti duomenų. |
+| Kaip perkelti? | USB raktu, išoriniu disku arba bendrinamu aplanku. **Ne per GitHub ar debesį.** |
+| Dydis | Apie 2 GB. Vien duomenų bazė užima apie 560 MB. |
+
+Kodėl negalima įdiegti švaraus XAMPP ir nukopijuoti tik `htdocs\mpc`:
+- švariame XAMPP nėra programai reikalingų PHP nustatymų (GD, soap, sockets, 600 s laiko limitas), Apache `Timeout 600` ir vietinio MySQL slaptažodžio;
+- „Perrašom DB“ duomenis įrašo tik į **jau esančią** vietinę `mpc` bazę. Jei bazės nėra, mygtukas nieko nepadaro ir klaidos neparodo.
+
+---
+
+## A. Kompiuteryje, iš kurio kopijuojama
+
+1. Sinchronizuokite ir išsiųskite visus darbus.
+2. Atidarykite **XAMPP Control Panel** ir spauskite **Stop** prie **Apache** ir **MySQL**.
+   > Kol MySQL veikia, duomenų bazės kopijuoti negalima: kopija gali būti sugadinta.
+3. Nukopijuokite visą aplanką `C:\xampp` į USB raktą arba bendrinamą aplanką.
+   Vietoj to galite sukurti vieną archyvo failą. Atidarykite PowerShell ir paleiskite:
+   ```powershell
+   tar -a -cf C:\xampp_kopija.zip -C C:\ xampp
+   ```
+   Tada į USB raktą nukopijuokite `C:\xampp_kopija.zip`.
+4. Vėl spauskite **Start** prie Apache ir MySQL.
+
+---
+
+## B. Naujame kompiuteryje
+
+1. Jei kompiuteryje jau yra senas XAMPP, pirmiausia jame **sinchronizuokite ir išsiųskite darbus**.
+2. Sename XAMPP Control Panel spauskite **Stop** prie Apache ir MySQL, tada **Quit**.
+   Jei prie Apache ar MySQL pažymėta varnelė **Svc**, ją nuimkite.
+3. Seną aplanką `C:\xampp` pervadinkite į `C:\xampp_senas`.
+   Netrinkite jo, kol nepatikrinsite, kad nauja versija veikia.
+4. Nukopijuotą aplanką įkelkite į `C:\xampp`. Jei kopijavote archyvą, išskleiskite jį į `C:\`.
+5. Įdėkite el. parašo kortelę žmogaus, kuris dirbs šiame kompiuteryje.
+6. Du kartus spustelėkite **`C:\xampp\mpc_diegimas\diegti.bat`**.
+   Skriptas patikrina viską ir prie kiekvieno žingsnio parodo **[OK]** arba **[!!]** su paaiškinimu:
+   - **Visual C++ 2015–2022 x64.** Jei jo trūksta, skriptas pasiūlys atidaryti atsisiuntimo nuorodą. Įdiekite jį ir paleiskite `diegti.bat` dar kartą.
+     Jei kompiuteris neprijungtas prie interneto, įdėkite `vc_redist.x64.exe` į `C:\xampp\mpc_diegimas`. Skriptas jį įdiegs pats.
+   - **XolidoSign.** Jei jo trūksta, įdiekite į numatytą vietą.
+   - **Sertifikatas.** Skriptas kortelėje suranda parašo sertifikatą (*Non-Repudiation*) ir įrašo jį į pasirašymo šablonus.
+   - Kai paklaus, ar XAMPP paleisti automatiškai įjungus kompiuterį, atsakykite **T**.
+7. Atidarykite `C:\xampp\xampp-control.exe` ir spauskite **Start** prie Apache ir MySQL.
+8. Paleiskite `diegti.bat` dar kartą. Pabaigoje turi būti parašyta **„[OK] MPC atsidaro“** ir **„Viskas paruošta“**.
+9. Patikrinkite programoje:
+   - atidarykite užsakymą;
+   - sugeneruokite PDF;
+   - išbandykite pasirašymą (bandymai ir sertifikatai). XolidoSign turi atsidaryti su jau pasirinktu sertifikatu.
+10. Jei norite naujausių duomenų iš serverio, spauskite **„Perrašom DB“**.
+
+> ⚠️ **„Perrašom DB“ ištrina neišsiųstus dokumentus.** Kartu su duomenų bazės perrašymu išvalomi aplankai
+> `vadovo_pdf_*`, `siusti_*`, `archyvas_*`, `pdf*`. Prieš spausdami mygtuką visada išsiųskite darbus.
+
+---
+
+## C. Kai pasikeičia sertifikatas
+
+Kada tai daryti:
+- baigėsi sertifikato galiojimas (dabartinis galioja iki **2028-01-06**);
+- gauta nauja kortelė;
+- kompiuteryje pradėjo dirbti kitas žmogus.
+
+Įdėkite kortelę ir du kartus spustelėkite **`C:\xampp\mpc_diegimas\sertifikatas.bat`**.
+Senas šablonas lieka tame pačiame aplanke kaip `sign.xml.bak-DATA`.
+
+---
+
+## Jei kas nors neveikia
+
+- Padarykite ekrano nuotrauką su klaida arba su `diegti.bat` rezultatu ir atsiųskite ją.
+- Seną versiją visada galite grąžinti:
+  1. Spauskite **Stop** ir **Quit** XAMPP Control Panel.
+  2. Aplanką `C:\xampp` pervadinkite, pvz., į `C:\xampp_naujas`.
+  3. Aplanką `C:\xampp_senas` pervadinkite į `C:\xampp`.
+
+---
+
+## Failai
+
+| Failas | Paskirtis |
+|---|---|
+| `diegti.bat` | Pilnas paruošimas ir patikrinimas naujame kompiuteryje |
+| `sertifikatas.bat` | Tik sertifikato atnaujinimas pasirašymo šablonuose |
+| `diegti.ps1` | Skriptas, kurį paleidžia abu `.bat` failai |
+| `INSTRUKCIJA.txt` | Ta pati instrukcija paprasto teksto formatu |

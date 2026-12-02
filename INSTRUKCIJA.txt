@@ -1,0 +1,54 @@
+﻿MPC PROGRAMOS DIEGIMAS KITAME KOMPIUTERYJE (XAMPP 8.2)
+======================================================
+
+Visa programa su duomenų baze yra viename aplanke C:\xampp.
+Naujame kompiuteryje ji turi būti BŪTENT C:\xampp (kitur neveiks).
+
+
+A. PARUOŠTAME KOMPIUTERYJE (iš kurio kopijuojama)
+--------------------------------------------------
+1. Padarykite įprastą sinchronizaciją ir išsiųskite dokumentus.
+2. XAMPP Control Panel: spauskite Stop prie Apache ir prie MySQL.
+   (Duomenų bazės negalima kopijuoti, kol MySQL veikia.)
+3. Nukopijuokite visą aplanką C:\xampp į USB raktą ar tinklą (apie 2 GB).
+4. XAMPP Control Panel: vėl Start prie Apache ir MySQL.
+
+
+B. NAUJAME KOMPIUTERYJE
+-----------------------
+1. Sename XAMPP padarykite sinchronizaciją ir išsiųskite dokumentus.
+2. Sename XAMPP Control Panel: Stop prie Apache ir MySQL, tada Quit.
+   Jei prie Apache ar MySQL pažymėta "Svc" varnelė, nuimkite ją.
+3. Seną aplanką C:\xampp pervadinkite į C:\xampp_senas.
+   Netrinkite, kol neįsitikinsite, kad naujas veikia.
+4. Nukopijuotą aplanką įkelkite kaip C:\xampp.
+5. Įdėkite el. parašo kortelę to žmogaus, kuris dirbs šiame kompiuteryje.
+6. Dukart spustelėkite  C:\xampp\mpc_diegimas\diegti.bat
+   Skriptas patikrina viską ir parodo [OK] arba [!!] su paaiškinimu.
+   - Jei trūksta "Visual C++ 2015-2022 x64", skriptas pasiūlys atidaryti
+     atsisiuntimo nuorodą. Įdiekite ir paleiskite diegti.bat dar kartą.
+     (Jei kompiuteris be interneto: įdėkite vc_redist.x64.exe į aplanką
+     C:\xampp\mpc_diegimas, skriptas jį įdiegs pats.)
+   - Jei trūksta XolidoSign, įdiekite jį į numatytą vietą.
+   - Paklaus, ar XAMPP paleisti automatiškai įjungus kompiuterį: T.
+7. Paleiskite C:\xampp\xampp-control.exe, Start prie Apache ir MySQL.
+8. Paleiskite diegti.bat dar kartą: dabar paskutinė eilutė turi būti
+   "[OK] MPC atsidaro" ir "Viskas paruošta".
+9. Patikrinkite programoje: atidarykite užsakymą, sugeneruokite PDF,
+   išbandykite pasirašymą (bandymai ir sertifikatai) - XolidoSign
+   turi atsidaryti su jau pasirinktu sertifikatu.
+
+
+C. KAI PASIKEIČIA SERTIFIKATAS
+------------------------------
+Kai baigiasi sertifikato galiojimas (dabartinis - 2028-01-06), gaunama
+nauja kortelė arba kompiuteryje pradeda dirbti kitas žmogus:
+  įdėkite kortelę ir dukart spustelėkite C:\xampp\mpc_diegimas\sertifikatas.bat
+Senas šablonas lieka kaip sign.xml.bak-DATA tame pačiame aplanke.
+
+
+JEI KAS NORS NEVEIKIA
+---------------------
+Padarykite ekrano nuotrauką su klaida (arba diegti.bat rezultatu)
+ir atsiųskite. Seną XAMPP visada galima grąžinti: pervadinkite
+C:\xampp atgal, o C:\xampp_senas - į C:\xampp.

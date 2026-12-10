@@ -3,7 +3,30 @@
 Čia rasite instrukciją ir diegimo skriptus. Programa su duomenų baze įkelta tik kaip **užšifruotas archyvas**
 (skiltis **Releases**). Archyvo slaptažodis čia nesaugomas, jį gausite atskirai.
 
-**Atsisiųsti:** [xampp.rar](https://github.com/darbaslt/mpc-diegimas/releases/download/xampp-2026-12-02/xampp.rar) (apie 410 MB)
+**Atsisiųsti:** [MPC_diegimas.exe](https://github.com/darbaslt/mpc-diegimas/releases/download/mpc-2026-12-10/MPC_diegimas.exe) (apie 390 MB)
+Kas naujo šioje versijoje: [NAUJIENOS.txt](NAUJIENOS.txt)
+
+## Greitas diegimas (MPC_diegimas.exe)
+
+1. Sename MPC **sinchronizuokite ir išsiųskite visus dokumentus**.
+2. Įdėkite el. parašo kortelę žmogaus, kuris dirbs šiame kompiuteryje.
+3. Atsisiųskite `MPC_diegimas.exe` ir paleiskite jį.
+   Jei Windows parodys „Windows apsaugojo jūsų kompiuterį“, spauskite **Daugiau informacijos → Vis tiek paleisti**.
+4. Įveskite slaptažodį ir spauskite **Install / Įdiegti**. Failai išpakuojami į `C:\xampp_naujas` (keisti nereikia).
+5. Atsidarys diegimo langas (Windows paklaus administratoriaus leidimo). Jis:
+   - parodys naujienas;
+   - paklaus, ar išsiuntėte dokumentus, ir sustabdys seną XAMPP;
+   - seną `C:\xampp` perkels į `C:\xampp_senas`, naują į `C:\xampp`;
+   - paprašys parašo kortelės ir įrašys sertifikatą į pasirašymo šablonus;
+   - patikrins Visual C++, XolidoSign, portus ir automatinį paleidimą (kaip `diegti.bat`, žr. B dalies 6 punktą).
+6. XAMPP Control Panel spauskite **Start** prie Apache ir MySQL, prisijunkite prie `http://127.0.0.1/mpc/public/`
+   ir užsakymuose spauskite **Serveris → Perrašom DB**, kad gautumėte naujausius duomenis.
+7. Paleiskite `C:\xampp\mpc_diegimas\diegti.bat` dar kartą: turi būti **„Viskas paruošta“**.
+
+Jei diegimas sustojo (pvz., nepavyko sustabdyti seno XAMPP), sutvarkykite, ką jis parašė,
+ir paleiskite `C:\xampp_naujas\mpc_diegimas\idiegti.bat`.
+
+Rankinis būdas (USB raktu ar archyvu) aprašytas A ir B dalyse.
 
 ---
 
@@ -103,4 +126,7 @@ Senas šablonas lieka tame pačiame aplanke kaip `sign.xml.bak-DATA`.
 | `diegti.bat` | Pilnas paruošimas ir patikrinimas naujame kompiuteryje |
 | `sertifikatas.bat` | Tik sertifikato atnaujinimas pasirašymo šablonuose |
 | `diegti.ps1` | Skriptas, kurį paleidžia abu `.bat` failai |
+| `idiegti.ps1`, `idiegti.bat` | Paleidžiamas po `MPC_diegimas.exe` išpakavimo: sustabdo seną XAMPP, sukeičia aplankus, paleidžia `diegti.ps1` |
+| `NAUJIENOS.txt` | Kas naujo programoje |
+| `pakuoti.ps1`, `sfx_komentaras.txt` | `MPC_diegimas.exe` kūrimas (WinRAR, slaptažodis klausiamas pakuojant) |
 | `INSTRUKCIJA.txt` | Ta pati instrukcija paprasto teksto formatu |

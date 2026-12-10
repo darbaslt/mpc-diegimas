@@ -1,0 +1,10 @@
+Kas naujo (2026-12-10)
+----------------------
+- Naujas viršutinis meniu: skyriai sugrupuoti į „Darbas“ ir „Dokumentai“.
+- Užsakymuose: degalinės duomenys ir kiekvieno pistoleto būsena
+  („Patikrinta“ / „Nepatikrinta“). Serverio veiksmai sudėti į „Serveris ▾“.
+- Pistoleto tikrinimo formos kompaktiškos, telpa į vieną ekraną.
+  Įvedami laukai balti, programos apskaičiuoti - pilki ir užrakinti.
+  Tab mygtukas eina iš eilės tik per įvedamus laukus.
+- Ištaisyta: „Division by zero“ skaičiuojant ir paspaudus „Perrašom DB“.
+- Programa veikia su XAMPP 8.2 / PHP 8.2 (nuo 2026-12-01).

@@ -37,7 +37,7 @@ Rankinis būdas (USB raktu ar archyvu) aprašytas A ir B dalyse.
 | Ar reikia diegti XAMPP? | **Ne.** Užtenka nukopijuoti visą aplanką `C:\xampp`. |
 | Kur turi būti aplankas? | **Tik `C:\xampp`.** Kitoje vietoje programa neveiks. |
 | Ar kopijuoti duomenų bazę? | **Taip, bent pirmą kartą.** Be jos neprisijungsite, o „Perrašom DB“ neturės kur įrašyti duomenų. |
-| Kaip perkelti? | USB raktu, bendrinamu aplanku arba atsisiųsti užšifruotą `xampp.rar` iš šio puslapio. Neužšifruoto aplanko į debesį nekelkite. |
+| Kaip perkelti? | USB raktu, bendrinamu aplanku arba atsisiųsti užšifruotą `MPC_diegimas.exe` iš šio puslapio (žr. „Greitas diegimas“). Neužšifruoto aplanko į debesį nekelkite. |
 | Dydis | Apie 2 GB. Vien duomenų bazė užima apie 560 MB. |
 
 Kodėl negalima įdiegti švaraus XAMPP ir nukopijuoti tik `htdocs\mpc`:
@@ -52,11 +52,10 @@ Kodėl negalima įdiegti švaraus XAMPP ir nukopijuoti tik `htdocs\mpc`:
 2. Atidarykite **XAMPP Control Panel** ir spauskite **Stop** prie **Apache** ir **MySQL**.
    > Kol MySQL veikia, duomenų bazės kopijuoti negalima: kopija gali būti sugadinta.
 3. Nukopijuokite visą aplanką `C:\xampp` į USB raktą arba bendrinamą aplanką.
-   Arba sukurkite **užšifruotą archyvą** ir įkelkite jį į šios saugyklos **Releases** skiltį:
-   - WinRAR lange pasirinkite formatą **RAR**, spauskite **Set password**, pažymėkite **Encrypt file names**.
-     Jei archyvas didesnis nei 2 GB, nustatykite **Split to volumes** `1900 MB`.
-     Laukelyje **Files to exclude** įrašykite `*\sql\mpc.sql` (šį failą atsisiunčia „Perrašom DB“).
-   - Archyvui sugalvokite ilgą slaptažodį ir saugokite jį **ne čia**: užsirašykite popieriuje arba slaptažodžių tvarkyklėje.
+   Arba sukurkite **užšifruotą diegimo failą** ir įkelkite jį į šios saugyklos **Releases** skiltį:
+   - Atnaujinkite `C:\xampp\mpc_diegimas\NAUJIENOS.txt` ir PowerShell lange paleiskite `C:\xampp\mpc_diegimas\pakuoti.ps1`.
+     Jis pats sustabdo Apache ir MySQL, sukuria `C:\MPC_paketas\MPC_diegimas.exe` ir vėl juos paleidžia.
+   - Paprašytas įveskite ilgą slaptažodį ir saugokite jį **ne čia**: užsirašykite popieriuje arba slaptažodžių tvarkyklėje.
 4. Vėl spauskite **Start** prie Apache ir MySQL.
 
 ---
@@ -69,13 +68,9 @@ Kodėl negalima įdiegti švaraus XAMPP ir nukopijuoti tik `htdocs\mpc`:
 3. Seną aplanką `C:\xampp` pervadinkite į `C:\xampp_senas`.
    Netrinkite jo, kol nepatikrinsite, kad nauja versija veikia.
 4. Nukopijuotą aplanką įkelkite į `C:\xampp`.
-   **Arba atsisiųskite archyvą iš GitHub:**
-   1. Šioje saugykloje atidarykite **Releases** (dešinėje) ir pasirinkite naujausią „XAMPP kopija“.
-   2. Atsisiųskite `xampp.rar`.
-   3. Išskleiskite jį į `C:\` su WinRAR arba nemokama programa 7-Zip. Programa paprašys slaptažodžio.
-   4. Įsitikinkite, kad atsirado `C:\xampp\xampp-control.exe`, o ne `C:\xampp\xampp\...`.
+   **Arba naudokite `MPC_diegimas.exe`** iš **Releases** (žr. „Greitas diegimas“ viršuje): jis pats atlieka 2–6 žingsnius.
 
-   > Archyvo slaptažodis čia nesaugomas. Jį žino tik tas, kuris kūrė archyvą.
+   > Diegimo failo slaptažodis čia nesaugomas. Jį žino tik tas, kuris kūrė failą.
 5. Įdėkite el. parašo kortelę žmogaus, kuris dirbs šiame kompiuteryje.
 6. Du kartus spustelėkite **`C:\xampp\mpc_diegimas\diegti.bat`**.
    Skriptas patikrina viską ir prie kiekvieno žingsnio parodo **[OK]** arba **[!!]** su paaiškinimu:

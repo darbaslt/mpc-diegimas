@@ -1,3 +1,11 @@
+Kas naujo (2026-12-14b)
+-----------------------
+- „Darbų aktas“ užsipildo pats pagal matavimus: kiek pistoletų pažymėta
+  „reikia“ (kuras - KKB/KKBP, dujos - SDKB/SDKBP). Jei pistoletui jau
+  suformuotas sertifikatas - eilutė su „P“, jei ne - be „P“.
+  Todėl pirma spauskite „Sertifikatas iš PDF“, tada „Darbų aktas“.
+  Patikrinkite kiekius ir spauskite „Skaičiuoti/Įrašyti“, kaip anksčiau.
+
 Kas naujo (2026-12-14)
 ----------------------
 - Ištaisyta: „Perrašom DB“ nieko nepadarydavo (duomenų bazė neatsisiųsdavo),

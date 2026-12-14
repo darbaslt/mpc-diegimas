@@ -24,11 +24,22 @@ function Baigti([int]$kodas) {
     Read-Host 'Spauskite Enter, kad uždarytumėte langą' | Out-Null
     exit $kodas
 }
+# Išpakuotame atnaujinime yra programos failai su prisijungimais, todėl jis ištrinamas
+# ir sėkmingai baigus, ir atsisakius (atnaujinimą visada galima paleisti iš naujo iš exe).
+function Isvalyti {
+    if ($Saltinis -like 'C:\xampp_atnaujinimas*' -and (Test-Path -LiteralPath $Saltinis)) {
+        Remove-Item -LiteralPath $Saltinis -Recurse -Force -ErrorAction SilentlyContinue
+        if (Test-Path -LiteralPath $Saltinis) {
+            Write-Host "  [!!]  Nepavyko ištrinti $Saltinis, ištrinkite jį ranka." -ForegroundColor Yellow
+        }
+    }
+}
 function Atsisakyti([string[]]$eilutes) {
     Write-Host ''
     $eilutes | ForEach-Object { Write-Host ('  ' + $_) -ForegroundColor Yellow }
     Write-Host ''
     Write-Host '  Nieko nepakeista.' -ForegroundColor Yellow
+    Isvalyti
     Baigti 1
 }
 
@@ -49,6 +60,11 @@ if ($Saltinis -eq $Tikslas -or -not (Test-Path $versijosFailas) -or -not (Test-P
 }
 $versija = (Get-Content $versijosFailas -TotalCount 1).Trim()
 $failai  = @(Get-Content $sarasas -Encoding UTF8 | ForEach-Object { $_.Trim() } | Where-Object { $_ -and -not $_.StartsWith('#') })
+# Sąraše leidžiami tik santykiniai keliai C:\xampp viduje.
+$blogi = @($failai | Where-Object { [IO.Path]::IsPathRooted($_) -or $_ -match '(^|[\\/])\.\.([\\/]|$)' -or $_ -match ':' })
+if ($blogi.Count -gt 0) {
+    Atsisakyti (@('Atnaujinimo sąraše netinkami keliai:') + ($blogi | ForEach-Object { '  ' + $_ }))
+}
 $truksta = @($failai | Where-Object { -not (Test-Path -LiteralPath (Join-Path $Saltinis $_)) })
 if ($truksta.Count -gt 0) {
     Atsisakyti (@('Atnaujinimo archyvas nepilnas, trūksta:') + ($truksta | ForEach-Object { '  ' + $_ }) +
@@ -174,10 +190,7 @@ else { Write-Host '  [!!]  PHP nepasileido, sintaksė nepatikrinta (paleiskite d
 Set-Content -Path $zyme -Value $versija -Encoding ASCII
 Write-Host "  [OK]  MPC atnaujintas iki $versija" -ForegroundColor Green
 
-# Išpakuotas atnaujinimas nebereikalingas (jame yra programos failai su prisijungimais).
-if ($Saltinis -like 'C:\xampp_atnaujinimas*') {
-    Remove-Item -LiteralPath $Saltinis -Recurse -Force -ErrorAction SilentlyContinue
-}
+Isvalyti
 
 Write-Host ''
 Write-Host '  Apache ir MySQL perkrauti nereikia.'

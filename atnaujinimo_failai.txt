@@ -1,0 +1,33 @@
+# Failai, kurie įdedami į MPC_atnaujinimas.exe (keliai nuo C:\xampp).
+# Čia surašyta viskas, kas pakeista nuo pirmojo GitHub leidimo (2026-12-02).
+# Kai pataisote dar kokį failą, pridėkite jį čia ir paleiskite pakuoti_atnaujinima.ps1.
+
+# 2026-12-14: Perrašom DB ir vadovo PDF pakavimas (pilni mysqldump / mysql / Rar keliai)
+htdocs\mpc\application\controllers\IndexController.php
+htdocs\mpc\application\controllers\pdfaiController.php
+htdocs\mpc\application\controllers\vpdfaiController.php
+
+# 2026-12-10: naujas meniu, užsakymų puslapis, kompaktiškos tikrinimo formos, Division by zero
+htdocs\mpc\application\layouts\scripts\layout.phtml
+htdocs\mpc\application\views\scripts\index\index.phtml
+htdocs\mpc\application\views\scripts\index\matavimas.phtml
+htdocs\mpc\application\views\scripts\index\matavimasD.phtml
+htdocs\mpc\public\css\IK_css\meniu_b.css
+htdocs\mpc\public\css\IK_css\matavimas_b.css
+htdocs\mpc\library\functions.php
+
+# 2026-12-01: PDF klaida „array offset on value of type int“
+htdocs\mpc\library\fpdf\tfpdf.php
+
+# Diegimo skriptai ir naujienos
+mpc_diegimas\NAUJIENOS.txt
+mpc_diegimas\README.md
+mpc_diegimas\idiegti.ps1
+mpc_diegimas\idiegti.bat
+mpc_diegimas\pakuoti.ps1
+mpc_diegimas\sfx_komentaras.txt
+mpc_diegimas\atnaujinti.ps1
+mpc_diegimas\atnaujinti.bat
+mpc_diegimas\atnaujinimo_failai.txt
+mpc_diegimas\pakuoti_atnaujinima.ps1
+mpc_diegimas\sfx_atnaujinimas.txt

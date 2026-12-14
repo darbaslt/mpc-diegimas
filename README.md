@@ -4,6 +4,7 @@
 (skiltis **Releases**). Archyvo slaptažodis čia nesaugomas, jį gausite atskirai.
 
 **Atsisiųsti:** [MPC_diegimas.exe](https://github.com/darbaslt/mpc-diegimas/releases/download/mpc-2026-12-14/MPC_diegimas.exe) (apie 390 MB)
+**Jau turite naująją MPC versiją?** Užtenka atnaujinimo: [MPC_atnaujinimas.exe](https://github.com/darbaslt/mpc-diegimas/releases/download/mpc-2026-12-14/MPC_atnaujinimas.exe) (mažiau nei 1 MB, žr. „Atnaujinimas“)
 Kas naujo šioje versijoje: [NAUJIENOS.txt](NAUJIENOS.txt)
 
 ## Greitas diegimas (MPC_diegimas.exe)
@@ -27,6 +28,28 @@ Jei diegimas sustojo (pvz., nepavyko sustabdyti seno XAMPP), sutvarkykite, ką j
 ir paleiskite `C:\xampp_naujas\mpc_diegimas\idiegti.bat`.
 
 Rankinis būdas (USB raktu ar archyvu) aprašytas A ir B dalyse.
+
+## Atnaujinimas (MPC_atnaujinimas.exe)
+
+Atnaujina tik programos failus. Duomenų bazė, dokumentai ir parašo nustatymai nekeičiami.
+
+**Kam tinka:** kompiuteriams, kuriuose MPC jau įdiegtas iš šio puslapio (pirmasis `xampp.rar` leidimas
+2026-12-02 arba vėlesnis `MPC_diegimas.exe`), t. y. XAMPP 8.2 / PHP 8.
+**Kam netinka:** senajam XAMPP 1.8.1 / PHP 5.4. Atnaujinimas tai patikrina pats, nieko nekeičia
+ir pasako įdiegti pilną `MPC_diegimas.exe`.
+
+1. Atsisiųskite `MPC_atnaujinimas.exe` ir paleiskite jį. Įveskite slaptažodį ir spauskite **Install / Įdiegti**.
+   Failai išpakuojami į `C:\xampp_atnaujinimas`.
+2. Atsidariusiame lange perskaitykite naujienas ir atsakykite **T**. Atnaujinimas:
+   - patikrina PHP versiją ir `C:\xampp\mpc_versija.txt` (naujesnės versijos neperrašo);
+   - senus failus išsaugo į `C:\xampp\mpc_backup\atnaujinimas_DATA`;
+   - įrašo naujus failus ir patikrina PHP sintaksę. Jei randa klaidą, grąžina senus failus;
+   - įrašo versiją į `C:\xampp\mpc_versija.txt` ir ištrina `C:\xampp_atnaujinimas`.
+3. Naršyklėje atnaujinkite MPC puslapį su **Ctrl+F5**. Apache ir MySQL perkrauti nereikia.
+
+Naujo atnaujinimo kūrimas: pakeistus failus surašykite į `atnaujinimo_failai.txt`, papildykite `NAUJIENOS.txt`
+ir PowerShell lange paleiskite `C:\xampp\mpc_diegimas\pakuoti_atnaujinima.ps1`
+(sukuria `C:\MPC_paketas\MPC_atnaujinimas.exe`, slaptažodis klausiamas pakuojant).
 
 ---
 
@@ -124,4 +147,7 @@ Senas šablonas lieka tame pačiame aplanke kaip `sign.xml.bak-DATA`.
 | `idiegti.ps1`, `idiegti.bat` | Paleidžiamas po `MPC_diegimas.exe` išpakavimo: sustabdo seną XAMPP, sukeičia aplankus, paleidžia `diegti.ps1` |
 | `NAUJIENOS.txt` | Kas naujo programoje |
 | `pakuoti.ps1`, `sfx_komentaras.txt` | `MPC_diegimas.exe` kūrimas (WinRAR, slaptažodis klausiamas pakuojant) |
+| `atnaujinti.ps1`, `atnaujinti.bat` | Paleidžiamas po `MPC_atnaujinimas.exe` išpakavimo: patikrina versiją, išsaugo senus failus, įrašo naujus |
+| `atnaujinimo_failai.txt` | Kurie failai dedami į atnaujinimą |
+| `pakuoti_atnaujinima.ps1`, `sfx_atnaujinimas.txt` | `MPC_atnaujinimas.exe` kūrimas |
 | `INSTRUKCIJA.txt` | Ta pati instrukcija paprasto teksto formatu |

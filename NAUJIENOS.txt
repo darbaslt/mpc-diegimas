@@ -1,3 +1,9 @@
+Kas naujo (2026-12-14)
+----------------------
+- Ištaisyta: „Perrašom DB“ nieko nepadarydavo (duomenų bazė neatsisiųsdavo),
+  nes programa nerasdavo MySQL kopijavimo programų. Tas pats ištaisyta
+  vadovo PDF pakavimui ir siuntimui.
+
 Kas naujo (2026-12-10)
 ----------------------
 - Naujas viršutinis meniu: skyriai sugrupuoti į „Darbas“ ir „Dokumentai“.

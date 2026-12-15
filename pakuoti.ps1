@@ -28,6 +28,9 @@ $nereikia = @(
     "$X\mpc_diegimas\.git", "$X\mpc_diegimas\.git\*",
     "$X\htdocs\mpc\public\sql\mpc.sql",
     "$X\htdocs\mpc\public\dizaino_*.html",
+    # neissiusti pakuotojo dokumentai neturi patekti i kolegu kompiuterius
+    "$X\htdocs\mpc\public\vadovo_pdf_b\*", "$X\htdocs\mpc\public\vadovo_pdf_s\*", "$X\htdocs\mpc\public\vadovo_pdf_d\*",
+    "$X\htdocs\mpc\public\test\*",
     "$X\tmp\*", "$X\apache\logs\*.log", "$X\mysql\data\*.err"
 ) | ForEach-Object { "-x$_" }
 

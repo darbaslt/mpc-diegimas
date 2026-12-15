@@ -1,3 +1,10 @@
+Kas naujo (2026-12-15)
+----------------------
+- SKUBU: ištaisyta 2026-12-14 versijos klaida - pasirašyti dokumentai
+  būdavo išsiunčiami į serverį, bet ten neatsirasdavo (o iš kompiuterio dingdavo).
+  Jei 12-14 diegėte atnaujinimą ir siuntėte dokumentus, praneškite -
+  jų kopija yra serveryje ir juos galima atkurti.
+
 Kas naujo (2026-12-14b)
 -----------------------
 - „Darbų aktas“ užsipildo pats pagal matavimus: kiek pistoletų pažymėta

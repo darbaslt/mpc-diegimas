@@ -2,6 +2,8 @@
 # Čia surašyta viskas, kas pakeista nuo pirmojo GitHub leidimo (2026-12-02).
 # Kai pataisote dar kokį failą, pridėkite jį čia ir paleiskite pakuoti_atnaujinima.ps1.
 
+# 2026-12-15: dokumentu siuntimas vel senu public\Rar.exe (IndexController.php)
+
 # 2026-12-14b: darbų aktas užsipildo pagal matavimus (IndexController.php + darbai.phtml)
 htdocs\mpc\application\views\scripts\index\darbai.phtml
 

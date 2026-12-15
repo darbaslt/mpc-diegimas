@@ -1,3 +1,10 @@
+Kas naujo (2026-12-15b)
+-----------------------
+- Sinchronizacija greitesnė ir patikimesnė: pirma išsiunčiami dokumentai,
+  tik po to iš serverio parsisiunčiama duomenų bazė (dabar suspausta,
+  lėtame ryšyje kelis kartus greičiau). Ilgas siuntimas nebenutrūksta po
+  10 minučių. Taip pat pagreitintas ir „Perrašom DB“.
+
 Kas naujo (2026-12-15)
 ----------------------
 - SKUBU: ištaisyta 2026-12-14 versijos klaida - pasirašyti dokumentai

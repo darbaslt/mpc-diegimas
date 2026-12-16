@@ -1,3 +1,22 @@
+Kas naujo (2026-12-16)
+----------------------
+- Sinchronizacija nebesiunčia į serverį šimtų tuščių eilučių (anksčiau
+  kiekvienas paspaudimas pridėdavo senų užsakymų kopijas). Siunčiami tik
+  tie užsakymai, kuriuose yra naujų matavimų.
+- Jei duomenų bazė iš serverio parsisiunčia nepilnai (nutrūko ryšys),
+  ji nebeįrašoma - jūsų kompiuteryje niekas nesugadinama. Programa praneš,
+  kad jūsų duomenys jau serveryje, o bazę atnaujinti galima vėliau.
+- Pasirašyti dokumentai iš kompiuterio ištrinami tik patikrinus, kad
+  jie tikrai atsirado serveryje. Jei ne - lieka, ir galima spausti
+  „Siųsti dokumentus dar kartą“.
+- „Perrašom DB“ prieš vykdydamas paklausia patvirtinimo. Neišsiųsti
+  pasirašyti dokumentai nebeištrinami, o perkeliami į
+  C:\xampp\mpc_backup\neissiusti_dokumentai.
+- Degalinių sinchronizacija po klaidos nebeužrakina serverio kitiems
+  („Serveris užimtas“) ir naujai degalinei nukopijuoja teisingas kolonėles.
+- SVARBU: atsinaujinę, kai neturite neišsiųstų darbų, vieną kartą
+  paspauskite „Perrašom DB“ - taip gausite naujausią visų darbų kopiją.
+
 Kas naujo (2026-12-15b)
 -----------------------
 - Sinchronizacija greitesnė ir patikimesnė: pirma išsiunčiami dokumentai,

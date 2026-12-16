@@ -31,6 +31,11 @@ $nereikia = @(
     # neissiusti pakuotojo dokumentai neturi patekti i kolegu kompiuterius
     "$X\htdocs\mpc\public\vadovo_pdf_b\*", "$X\htdocs\mpc\public\vadovo_pdf_s\*", "$X\htdocs\mpc\public\vadovo_pdf_d\*",
     "$X\htdocs\mpc\public\test\*",
+    # pakuotojo versijos zyme gali atsilikti (failai keisti ranka); be jos atnaujinimas visada leidziamas
+    "$X\mpc_versija.txt",
+    # bandomoji aplinka (jei liktu) - niekada i paketa
+    "$X\htdocs\mpc_test", "$X\htdocs\mpc_test\*", "$X\htdocs\mpc_test_serveris", "$X\htdocs\mpc_test_serveris\*",
+    "$X\mysql\data\mpc_test_srv", "$X\mysql\data\mpc_test_srv\*", "$X\mysql\data\mpc_test_loc", "$X\mysql\data\mpc_test_loc\*",
     "$X\tmp\*", "$X\apache\logs\*.log", "$X\mysql\data\*.err"
 ) | ForEach-Object { "-x$_" }
 

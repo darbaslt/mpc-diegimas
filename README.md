@@ -3,8 +3,8 @@
 Čia rasite instrukciją ir diegimo skriptus. Programa su duomenų baze įkelta tik kaip **užšifruotas archyvas**
 (skiltis **Releases**). Archyvo slaptažodis čia nesaugomas, jį gausite atskirai.
 
-**Atsisiųsti:** [MPC_diegimas.exe](https://github.com/darbaslt/mpc-diegimas/releases/download/mpc-2026-12-15/MPC_diegimas.exe) (apie 390 MB)
-**Jau turite naująją MPC versiją?** Užtenka atnaujinimo: [MPC_atnaujinimas.exe](https://github.com/darbaslt/mpc-diegimas/releases/download/mpc-2026-12-15/MPC_atnaujinimas.exe) (mažiau nei 1 MB, žr. „Atnaujinimas“)
+**Atsisiųsti:** [MPC_diegimas.exe](https://github.com/darbaslt/mpc-diegimas/releases/download/mpc-2026-12-16/MPC_diegimas.exe) (apie 390 MB)
+**Jau turite naująją MPC versiją?** Užtenka atnaujinimo: [MPC_atnaujinimas.exe](https://github.com/darbaslt/mpc-diegimas/releases/download/mpc-2026-12-16/MPC_atnaujinimas.exe) (mažiau nei 1 MB, žr. „Atnaujinimas“)
 Kas naujo šioje versijoje: [NAUJIENOS.txt](NAUJIENOS.txt)
 
 ## Greitas diegimas (MPC_diegimas.exe)

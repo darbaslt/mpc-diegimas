@@ -2,6 +2,8 @@
 # Čia surašyta viskas, kas pakeista nuo pirmojo GitHub leidimo (2026-12-02).
 # Kai pataisote dar kokį failą, pridėkite jį čia ir paleiskite pakuoti_atnaujinima.ps1.
 
+# 2026-12-16: sinchronizacija nebesiuncia senu darbu_aktas kopiju; nepilna baze neimportuojama; dokumentai trinami tik patikrinus serveryje;
+#             Perrasom DB perkelia neissiustus dokumentus i mpc_backup ir klausia patvirtinimo; degaliniu sinchr. nebeuzrakina serverio (IndexController.php + index.phtml)
 # 2026-12-15b: sinchronizacija - pirma dokumentai, baze su --compress, laiko riba 3600 s (IndexController.php)
 # 2026-12-15: dokumentu siuntimas vel senu public\Rar.exe (IndexController.php)
 
